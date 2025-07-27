@@ -1,0 +1,22 @@
+<div class="container mt-4">
+  <h3 class="text-center text-success">📋 Patient Medical Records</h3>
+
+  <!-- Show message if no records -->
+  <div *ngIf="medicalRecords.length === 0" class="alert alert-info mt-4">
+    No records available.
+  </div>
+
+  <!-- Loop through medical records -->
+  <div *ngFor="let record of medicalRecords" class="card mb-3 shadow-sm">
+    <div class="card-header bg-light">
+      <strong>Dr. {{ record.doctorName }}</strong> - 
+      {{ record.appointmentDate }} at {{ record.appointmentTime }}
+    </div>
+
+    <div class="card-body">
+      <p><strong>Reason:</strong> {{ record.reason }}</p>
+      <p><strong>Diagnosis:</strong> {{ record.diagnosis }}</p>
+      <p><strong>Prescription:</strong> {{ record.prescription }}</p>
+    </div>
+  </div>
+</div>

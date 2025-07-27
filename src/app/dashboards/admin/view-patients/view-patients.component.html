@@ -1,0 +1,54 @@
+<div class="container mt-4">
+  <h3 class="text-center text-primary">🧑‍⚕️ All Patients</h3>
+
+  <!-- 🔍 Search -->
+  <div class="mb-3">
+    <input type="text"
+           [(ngModel)]="searchText"
+           (input)="filterPatients()"
+           placeholder="🔍 Search patients..."
+           class="form-control shadow-sm" />
+  </div>
+
+  <div *ngIf="loading" class="text-center mt-3">
+    <div class="spinner-border text-primary" role="status"></div>
+    <p>Loading patients...</p>
+  </div>
+
+  <div *ngIf="errorMessage" class="alert alert-danger">
+    {{ errorMessage }}
+  </div>
+
+  <table *ngIf="paginatedPatients.length > 0" class="table table-bordered table-striped mt-4">
+    <thead class="table-dark">
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Age</th>
+        <th>Gender</th>
+        <th>Phone</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let patient of paginatedPatients">
+        <td>{{ patient.patientId }}</td>
+        <td>{{ patient.fullName }}</td>
+        <td>{{ patient.age }}</td>
+        <td>{{ patient.gender }}</td>
+        <td>{{ patient.phone }}</td>
+        <td>
+          <button class="btn btn-sm btn-warning me-2" [routerLink]="['/admin/edit-patient', patient.patientId]">Edit</button>
+          <button class="btn btn-sm btn-danger" (click)="onDeletePatient(patient.patientId)">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- 📄 Pagination -->
+  <div class="d-flex justify-content-between mt-3" *ngIf="filteredPatients.length > pageSize">
+    <button class="btn btn-outline-primary" (click)="previousPage()" [disabled]="currentPage === 1">⬅️ Previous</button>
+    <span class="align-self-center">Page {{ currentPage }} of {{ totalPages }}</span>
+    <button class="btn btn-outline-primary" (click)="nextPage()" [disabled]="currentPage === totalPages">Next ➡️</button>
+  </div>
+</div>

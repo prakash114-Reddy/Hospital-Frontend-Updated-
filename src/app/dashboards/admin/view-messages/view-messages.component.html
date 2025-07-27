@@ -1,0 +1,40 @@
+<div class="container mt-4">
+  <h3 class="text-primary">📩 All Contact Messages</h3>
+
+  <!-- 🔍 Search -->
+  <div class="mb-3">
+    <input type="text"
+           [(ngModel)]="searchText"
+           (input)="filterMessages()"
+           placeholder="🔍 Search messages..."
+           class="form-control shadow-sm" />
+  </div>
+
+  <table class="table table-bordered mt-3" *ngIf="paginatedMessages.length > 0">
+    <thead class="table-light">
+      <tr>
+        <th>#</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Message</th>
+        <th>Submitted At</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let msg of paginatedMessages; let i = index">
+        <td>{{ (currentPage - 1) * pageSize + i + 1 }}</td>
+        <td>{{ msg.name }}</td>
+        <td>{{ msg.email }}</td>
+        <td>{{ msg.message }}</td>
+        <td>{{ msg.submittedAt | date: 'medium' }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- 📄 Pagination -->
+  <div class="d-flex justify-content-between mt-3" *ngIf="filteredMessages.length > pageSize">
+    <button class="btn btn-outline-primary" (click)="previousPage()" [disabled]="currentPage === 1">⬅️ Previous</button>
+    <span class="align-self-center">Page {{ currentPage }} of {{ totalPages }}</span>
+    <button class="btn btn-outline-primary" (click)="nextPage()" [disabled]="currentPage === totalPages">Next ➡️</button>
+  </div>
+</div>
