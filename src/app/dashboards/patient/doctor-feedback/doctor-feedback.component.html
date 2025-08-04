@@ -1,0 +1,50 @@
+<div class="container mt-4" style="max-width: 600px;">
+  <!-- 🔙 Back on left | 🏠 Home on right -->
+  <div class="d-flex justify-content-between mb-3">
+    <button class="btn btn-outline-secondary" (click)="goBack()" title="Go Back">⬅️</button>
+    <button class="btn btn-outline-primary" (click)="goHome()" title="Go to Home Page">🏠 Home</button>
+  </div>
+
+  <h3 class="text-primary text-center">📝 Give Feedback</h3>
+
+  <!-- Doctor Dropdown -->
+  <div class="mb-3">
+    <label for="doctor" class="form-label">Select Doctor:</label>
+    <select id="doctor" class="form-select" [(ngModel)]="selectedDoctorId" name="doctorId" required>
+      <option value="" disabled selected>Select a doctor</option>
+      <option *ngFor="let doc of doctors" [value]="doc.doctorId">
+        {{ doc.doctorName }} ({{ doc.specialization }})
+      </option>
+    </select>
+  </div>
+
+  <!-- Rating -->
+  <div class="mb-3">
+    <label for="rating" class="form-label">Rating (1 to 5):</label>
+    <input
+      id="rating"
+      type="number"
+      class="form-control"
+      min="1"
+      max="5"
+      [(ngModel)]="rating"
+      name="rating"
+      required
+    />
+  </div>
+
+  <!-- Comment -->
+  <div class="mb-3">
+    <label for="comment" class="form-label">Comment:</label>
+    <textarea
+      id="comment"
+      class="form-control"
+      rows="3"
+      [(ngModel)]="comment"
+      name="comment"
+      required
+    ></textarea>
+  </div>
+
+  <button class="btn btn-primary w-100" (click)="submitFeedback()">Submit Feedback</button>
+</div>

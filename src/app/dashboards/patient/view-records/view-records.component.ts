@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { CommonModule } from '@angular/common';
-import { RouterModule } from '@angular/router';
+import { Router, RouterModule } from '@angular/router';
 
 interface MedicalRecordResponseDto {
   doctorName: string;
@@ -12,6 +12,12 @@ interface MedicalRecordResponseDto {
   prescription: string;
 }
 
+interface ResponseStructure<T> {
+  statuscode: number;
+  message: string;
+  data: T;
+}
+
 @Component({
   selector: 'app-view-records',
   standalone: true,
@@ -19,32 +25,45 @@ interface MedicalRecordResponseDto {
   templateUrl: './view-records.component.html'
 })
 export class ViewRecordsComponent implements OnInit {
+  medicalRecords: MedicalRecordResponseDto[] = [];
+  isLoading = true;
 
-  medicalRecords: MedicalRecordResponseDto[] = []; // Strongly typed array
-
-  constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient, private router: Router) {}
 
   ngOnInit(): void {
-    this.loadRecords();
+    this.loadPatientRecords();
   }
 
-  loadRecords(): void {
-    const patientId = Number(localStorage.getItem('patientId'));
-    if (!patientId) {
+  loadPatientRecords(): void {
+    const token = localStorage.getItem('token');
+    if (!token) {
       alert('❌ Patient not logged in');
+      this.isLoading = false;
       return;
     }
 
-    // Backend returns List<MedicalRecordResponseDto>
-    this.http.get<MedicalRecordResponseDto[]>(`http://localhost:8080/api/patients/medical-history/${patientId}`)
+    const headers = new HttpHeaders().set('Authorization', `Bearer ${token}`);
+
+    this.http
+      .get<ResponseStructure<MedicalRecordResponseDto[]>>(
+        'http://localhost:8080/api/patient-records/my-records',
+        { headers }
+      )
       .subscribe({
         next: (res) => {
-          this.medicalRecords = res;
+          this.medicalRecords = res?.data ?? [];
+          this.isLoading = false;
         },
         error: (err) => {
-          alert('❌ Failed to load medical records');
-          console.error(err);
+          console.error('❌ Failed to load medical records:', err);
+          alert('❌ Could not load medical records.');
+          this.isLoading = false;
         }
       });
+  }
+
+  // ✅ Back button functionality
+  goBack(): void {
+    this.router.navigate(['/patient-dashboard']); // 🔁 Adjust route as per your app routing
   }
 }

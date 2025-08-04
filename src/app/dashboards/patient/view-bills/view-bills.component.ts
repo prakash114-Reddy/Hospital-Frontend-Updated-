@@ -1,9 +1,10 @@
 import { Component, OnInit } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { CommonModule } from '@angular/common';
+import { CommonModule, Location } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router'; // ✅ Added for Home navigation
 
-declare var Razorpay: any; // Razorpay declaration
+declare var Razorpay: any;
 
 interface BillDto {
   billId: number;
@@ -12,7 +13,7 @@ interface BillDto {
   totalAmount: number;
   billingDate: string;
   appointmentId: number;
-  paymentStatus?: string; // Added for payment column
+  paymentStatus?: string;
 }
 
 @Component({
@@ -24,22 +25,24 @@ interface BillDto {
 export class ViewBillsComponent implements OnInit {
   bills: BillDto[] = [];
   filteredBills: BillDto[] = [];
+  paginatedBills: BillDto[] = [];
   isLoading = true;
 
-  // Search and Pagination
   searchText: string = '';
   currentPage: number = 1;
   pageSize: number = 5;
   totalPages: number = 1;
-  pages: number[] = [];
 
-  constructor(private http: HttpClient) {}
+  constructor(
+    private http: HttpClient,
+    private location: Location,
+    private router: Router // ✅ Injected router
+  ) {}
 
   ngOnInit(): void {
     this.loadBills();
   }
 
-  // Load all bills of logged-in patient
   loadBills(): void {
     const token = localStorage.getItem('token');
     const headers = token
@@ -57,7 +60,7 @@ export class ViewBillsComponent implements OnInit {
           this.bills.forEach((bill) => {
             if (!bill.paymentStatus) bill.paymentStatus = 'PENDING';
           });
-          this.applyFilters();
+          this.applySearch();
           this.isLoading = false;
         },
         error: (err) => {
@@ -68,27 +71,43 @@ export class ViewBillsComponent implements OnInit {
       });
   }
 
-  // Apply search and pagination
-  applyFilters(): void {
-    this.filteredBills = this.bills.filter(
-      (bill) =>
-        !this.searchText ||
-        bill.appointmentId.toString().includes(this.searchText)
+  applySearch(): void {
+    const term = this.searchText.toLowerCase();
+    this.filteredBills = this.bills.filter((bill) =>
+      bill.appointmentId.toString().includes(term)
     );
+    this.currentPage = 1;
+    this.updatePagination();
+  }
+
+  updatePagination(): void {
     this.totalPages = Math.ceil(this.filteredBills.length / this.pageSize);
-    this.pages = Array.from({ length: this.totalPages }, (_, i) => i + 1);
-    if (this.currentPage > this.totalPages) {
-      this.currentPage = this.totalPages || 1;
-    }
+    const start = (this.currentPage - 1) * this.pageSize;
+    const end = start + this.pageSize;
+    this.paginatedBills = this.filteredBills.slice(start, end);
   }
 
   changePage(page: number): void {
     if (page >= 1 && page <= this.totalPages) {
       this.currentPage = page;
+      this.updatePagination();
     }
   }
 
-  // Razorpay Payment Integration
+  previousPage(): void {
+    if (this.currentPage > 1) {
+      this.currentPage--;
+      this.updatePagination();
+    }
+  }
+
+  nextPage(): void {
+    if (this.currentPage < this.totalPages) {
+      this.currentPage++;
+      this.updatePagination();
+    }
+  }
+
   payBill(bill: BillDto): void {
     const token = localStorage.getItem('token');
     const headers = token
@@ -155,5 +174,15 @@ export class ViewBillsComponent implements OnInit {
         next: () => console.log(`Bill ${billId} marked as PAID`),
         error: (err) => console.error(`Error marking bill ${billId} as PAID:`, err),
       });
+  }
+
+  // ✅ Back button logic
+  goBack(): void {
+    this.location.back();
+  }
+
+  // ✅ Home button logic
+  goHome(): void {
+    this.router.navigate(['/dashboard/patient']);
   }
 }

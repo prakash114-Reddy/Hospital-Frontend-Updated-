@@ -1,39 +1,39 @@
-import { Component, OnInit } from '@angular/core';
-import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { CommonModule } from '@angular/common';
+import { Component } from '@angular/core';
+import { CommonModule, Location } from '@angular/common'; // ✅ Location import
+import { FormsModule } from '@angular/forms';
+import { RouterModule, Router } from '@angular/router'; // ✅ Router import
 
 @Component({
   selector: 'app-view-doctor-appointments',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, FormsModule, RouterModule],
   templateUrl: './view-doctor-appointments.component.html'
 })
-export class ViewDoctorAppointmentsComponent implements OnInit {
-  appointments: any[] = [];
+export class ViewDoctorAppointmentsComponent {
+  searchText: string = '';
 
-  constructor(private http: HttpClient) {}
+  doctorAppointments = [
+    { id: 1, patientName: 'John Doe', date: '2025-07-28', time: '10:00 AM' },
+    { id: 2, patientName: 'Jane Smith', date: '2025-07-29', time: '2:00 PM' }
+  ];
 
-  ngOnInit(): void {
-    const token = localStorage.getItem('token');
+  constructor(private location: Location, private router: Router) {}
 
-    if (!token) {
-      alert("❌ Token not found. Please log in.");
-      return;
-    }
+  // 🔍 Filter logic
+  get filteredAppointments() {
+    if (!this.searchText) return this.doctorAppointments;
+    return this.doctorAppointments.filter(app =>
+      app.patientName.toLowerCase().includes(this.searchText.toLowerCase())
+    );
+  }
 
-    const headers = new HttpHeaders({
-      Authorization: `Bearer ${token}`
-    });
+  // 🔙 Go back to previous page
+  goBack(): void {
+    this.location.back();
+  }
 
-    this.http.get<any>('http://localhost:8080/api/appointments/doctor/me/appointments', { headers })
-      .subscribe({
-        next: res => {
-          this.appointments = res.data;
-        },
-        error: err => {
-          alert("❌ Failed to load appointments");
-          console.error(err);
-        }
-      });
+  // 🏠 Navigate to Doctor Dashboard
+  goHome(): void {
+    this.router.navigate(['/dashboard/doctor']); // ✅ Update route if your home is different
   }
 }

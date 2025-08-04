@@ -2,6 +2,13 @@
 <div class="container mt-5" style="max-width: 500px;">
   <div class="card shadow">
     <div class="card-body">
+
+      <!-- 🔙 Back Button (Top) -->
+      <button class="btn btn-link text-secondary p-0 d-inline-flex align-items-center mb-3"
+              (click)="goBackToSignIn()">
+        <span class="me-1">←</span> Back to Sign In
+      </button>
+
       <h2 class="text-center text-primary mb-4">✉️ Verify Your Email</h2>
 
       <!-- Message Display Area -->
@@ -11,7 +18,7 @@
       </div>
 
       <p *ngIf="email" class="text-center text-muted mb-4">
-        An OTP has been sent to: <strong class="text-primary">{{ email }}</strong>.
+        An OTP has been sent to: <strong class="text-primary">{{ email }}</strong>.<br>
         Please check your Mailtrap inbox (if in sandbox mode) or your actual email.
       </p>
       <p *ngIf="!email" class="text-center text-danger mb-4">

@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { FormsModule } from '@angular/forms';
-import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-schedule-appointment',
@@ -75,5 +75,10 @@ export class ScheduleAppointmentComponent implements OnInit {
         alert('❌ Failed to schedule appointment!');
       }
     });
+  }
+
+  // ✅ Back button method
+  goBack() {
+    history.back();
   }
 }

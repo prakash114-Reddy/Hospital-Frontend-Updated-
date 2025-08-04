@@ -6,6 +6,39 @@
   <p class="text-center text-muted">Welcome, {{ loggedInUserEmail }} ({{ loggedInUserRole }})!</p>
 
   <div class="row">
+    <!-- Add Admin -->
+    <div class="col-md-4 mb-4">
+      <div class="card shadow-sm border-0 h-100">
+        <div class="card-body">
+          <h5 class="card-title text-success">➕ Add Admin</h5>
+          <p class="card-text">Create and register a new admin user for your organization.</p>
+          <button class="btn btn-success btn-sm" (click)="goToAddAdmin()">➕ Add</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- View All Doctors -->
+    <div class="col-md-4 mb-4">
+      <div class="card shadow-sm border-0 h-100">
+        <div class="card-body">
+          <h5 class="card-title text-info">👨‍⚕️ View All Doctors</h5>
+          <p class="card-text">Browse and manage the list of registered doctors.</p>
+          <button class="btn btn-info btn-sm" (click)="goToViewDoctors()">👁️ View</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- View All Patients -->
+    <div class="col-md-4 mb-4">
+      <div class="card shadow-sm border-0 h-100">
+        <div class="card-body">
+          <h5 class="card-title text-warning">🧑‍🤝‍🧑 View All Patients</h5>
+          <p class="card-text">Browse and manage all patients in the system.</p>
+          <button class="btn btn-warning btn-sm" (click)="goToViewPatients()">👁️ View</button>
+        </div>
+      </div>
+    </div>
+
     <!-- Manage Roles & Permissions -->
     <div class="col-md-4 mb-4">
       <div class="card shadow-sm border-0 h-100">

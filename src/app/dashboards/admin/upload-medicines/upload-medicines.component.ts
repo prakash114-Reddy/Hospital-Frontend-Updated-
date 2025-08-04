@@ -1,8 +1,9 @@
 import { Component } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { HttpClient, provideHttpClient } from '@angular/common/http';
+import { CommonModule, Location } from '@angular/common';
+import { HttpClient } from '@angular/common/http';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router'; // ✅ Add Router
 
 @Component({
   selector: 'app-upload-medicines',
@@ -13,7 +14,12 @@ import { FormsModule } from '@angular/forms';
 export class UploadMedicinesComponent {
   selectedFile: File | null = null;
 
-  constructor(private http: HttpClient, private snackBar: MatSnackBar) {}
+  constructor(
+    private http: HttpClient,
+    private snackBar: MatSnackBar,
+    private location: Location,
+    private router: Router // ✅ Inject Router
+  ) {}
 
   onFileSelected(event: any) {
     this.selectedFile = event.target.files[0];
@@ -40,5 +46,15 @@ export class UploadMedicinesComponent {
       duration: 4000,
       verticalPosition: 'top'
     });
+  }
+
+  // 🔙 Back
+  goBack(): void {
+    this.location.back();
+  }
+
+  // 🏠 Home
+  goHome(): void {
+    this.router.navigate(['/dashboard/patient']); // 🔁 Change to actual route if different
   }
 }

@@ -1,5 +1,8 @@
 <div class="container mt-5 p-4 shadow rounded bg-light" style="max-width: 600px;">
   <h4 class="text-center text-primary mb-4">💰 Generate Bill</h4>
+   <button class="btn btn-outline-secondary mb-3" (click)="goBack()">
+  ⬅️
+</button>
 
   <form (ngSubmit)="generateBill()" #billForm="ngForm" novalidate>
     

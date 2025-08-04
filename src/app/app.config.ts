@@ -7,6 +7,7 @@ import { AppComponent } from './app.component';
 import { routes } from './app.routes';
 import { AuthInterceptor } from './auth.interceptor';
 
+
 export const appConfig = {
   providers: [
     provideRouter(routes),

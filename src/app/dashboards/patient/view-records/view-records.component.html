@@ -1,22 +1,33 @@
 <div class="container mt-4">
-  <h3 class="text-center text-success">📋 Patient Medical Records</h3>
+  <h2 class="mb-3">My Medical Records</h2>
+   
+   
 
-  <!-- Show message if no records -->
-  <div *ngIf="medicalRecords.length === 0" class="alert alert-info mt-4">
-    No records available.
+  <!-- Loader -->
+  <div *ngIf="isLoading" class="alert alert-info text-center">
+    ⏳ Loading your medical records...
   </div>
 
-  <!-- Loop through medical records -->
+  <!-- No Records Found -->
+  <div *ngIf="!isLoading && medicalRecords.length === 0" class="alert alert-warning text-center">
+    ⚠ No medical records found. Please check your past appointments.
+  </div>
+
+  <!-- Records List -->
   <div *ngFor="let record of medicalRecords" class="card mb-3 shadow-sm">
-    <div class="card-header bg-light">
-      <strong>Dr. {{ record.doctorName }}</strong> - 
-      {{ record.appointmentDate }} at {{ record.appointmentTime }}
+    <div class="card-header bg-light d-flex flex-wrap gap-2 align-items-center">
+      <strong>Dr. {{ record?.doctorName || 'N/A' }}</strong>
+      <span class="text-muted">
+        • {{ record?.appointmentDate || 'N/A' }}
+        <span>&#64;</span>
+        {{ record?.appointmentTime || 'N/A' }}
+      </span>
     </div>
 
     <div class="card-body">
-      <p><strong>Reason:</strong> {{ record.reason }}</p>
-      <p><strong>Diagnosis:</strong> {{ record.diagnosis }}</p>
-      <p><strong>Prescription:</strong> {{ record.prescription }}</p>
+      <p><strong>Reason:</strong> {{ record?.reason || 'N/A' }}</p>
+      <p><strong>Diagnosis:</strong> {{ record?.diagnosis || 'N/A' }}</p>
+      <p><strong>Prescription:</strong> {{ record?.prescription || 'N/A' }}</p>
     </div>
   </div>
 </div>

@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Location } from '@angular/common'; // ✅ Import for back button
 
 @Component({
   selector: 'app-view-appointments',
@@ -12,25 +13,30 @@ import { FormsModule } from '@angular/forms';
 })
 export class ViewAppointmentsComponent implements OnInit {
   appointments: any[] = [];
-  filteredAppointments: any[] = []; // Holds the filtered results
-  paginatedAppointments: any[] = []; // Holds current page results
+  filteredAppointments: any[] = [];
+  paginatedAppointments: any[] = [];
   searchText: string = '';
 
   currentPage: number = 1;
-  pageSize: number = 5; // Show 5 items per page
+  pageSize: number = 5;
   totalPages: number = 1;
 
-  constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient, private location: Location) {} // ✅ Inject Location
 
   ngOnInit(): void {
     this.loadAppointments();
   }
 
-  // Load all appointments
+  // ✅ Method for back button
+  goBack() {
+    this.location.back();
+  }
+
+  // Load appointments
   loadAppointments() {
     this.http.get<any>('http://localhost:8080/api/appointments').subscribe({
       next: (response) => {
-        this.appointments = response.data || response; // Adjust based on API response
+        this.appointments = response.data || response;
         this.filteredAppointments = [...this.appointments];
         this.updatePagination();
       },
@@ -41,25 +47,25 @@ export class ViewAppointmentsComponent implements OnInit {
     });
   }
 
-  // Filter appointments like ElasticSearch (frontend search)
- filterAppointments() {
-  const text = this.searchText.toLowerCase();
-  this.filteredAppointments = this.appointments.filter(app => {
-    const combinedData = `
-      ${app.appointmentId} 
-      ${app.patientName} 
-      ${app.doctorName} 
-      ${app.appointmentDate} 
-      ${app.appointmentTime} 
-      ${app.cancelled ? 'Cancelled' : 'Confirmed'}
-    `.toLowerCase();
-    return combinedData.includes(text);
-  });
-  this.currentPage = 1;
-  this.updatePagination();
-}
+  // Search filter
+  filterAppointments() {
+    const text = this.searchText.toLowerCase();
+    this.filteredAppointments = this.appointments.filter(app => {
+      const combinedData = `
+        ${app.appointmentId} 
+        ${app.patientName} 
+        ${app.doctorName} 
+        ${app.appointmentDate} 
+        ${app.appointmentTime} 
+        ${app.cancelled ? 'Cancelled' : 'Confirmed'}
+      `.toLowerCase();
+      return combinedData.includes(text);
+    });
+    this.currentPage = 1;
+    this.updatePagination();
+  }
 
-  // Update paginated results
+  // Pagination logic
   updatePagination() {
     this.totalPages = Math.ceil(this.filteredAppointments.length / this.pageSize);
     const start = (this.currentPage - 1) * this.pageSize;
@@ -81,7 +87,6 @@ export class ViewAppointmentsComponent implements OnInit {
     }
   }
 
-  // Cancel appointment
   cancelAppointment(id: number) {
     if (confirm('Are you sure you want to cancel this appointment?')) {
       this.http.put(`http://localhost:8080/api/appointments/cancel/${id}`, {}).subscribe({

@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
+import { Location } from '@angular/common'; // ✅ for back button
 
 @Component({
   selector: 'app-generate-bill',
@@ -18,7 +19,7 @@ export class GenerateBillComponent {
 
   totalAmount: number | null = null;
 
-  constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient, private location: Location) {} // ✅ inject Location
 
   generateBill() {
     const { appointmentId, testCharge, medicineCharge } = this.bill;
@@ -41,5 +42,10 @@ export class GenerateBillComponent {
         alert('❌ Failed to generate bill!');
       }
     });
+  }
+
+  // ✅ Method to go back
+  goBack() {
+    this.location.back();
   }
 }

@@ -1,13 +1,13 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { HttpClient } from '@angular/common/http';
-import { CommonModule } from '@angular/common';
+import { CommonModule, Location } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-edit-patient',
-  standalone: true, // ✅ Standalone component
-  imports: [CommonModule, FormsModule], // ✅ Required modules
+  standalone: true,
+  imports: [CommonModule, FormsModule],
   templateUrl: './edit-patient.component.html',
   styleUrls: ['./edit-patient.component.css']
 })
@@ -18,7 +18,8 @@ export class EditPatientComponent implements OnInit {
   constructor(
     private route: ActivatedRoute,
     private http: HttpClient,
-    private router: Router
+    private router: Router,
+    private location: Location
   ) {}
 
   ngOnInit(): void {
@@ -37,5 +38,13 @@ export class EditPatientComponent implements OnInit {
       },
       error: () => alert('❌ Update failed')
     });
+  }
+
+  goBack(): void {
+    this.location.back();
+  }
+
+  goHome(): void {
+    this.router.navigate(['/admin/dashboard']);
   }
 }

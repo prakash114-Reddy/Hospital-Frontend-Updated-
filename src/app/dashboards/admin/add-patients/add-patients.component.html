@@ -1,5 +1,13 @@
 <div class="container mt-4" style="max-width: 600px;">
-  <h3 class="text-primary text-center">➕ Add Patient</h3>
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h3 class="text-primary">➕ Add Patient</h3>
+    <div class="d-flex gap-2">
+      <button class="btn btn-outline-secondary btn-sm" (click)="goBack()" title="Back">
+        ⬅️
+      </button>
+       <button class="btn btn-outline-primary" (click)="goHome()" title="Go to Home Page">🏠 Home</button>
+    </div>
+  </div>
 
   <form #patientForm="ngForm" (ngSubmit)="addPatient()" novalidate>
     <!-- Full Name -->
@@ -93,7 +101,7 @@
 
     <!-- Submit -->
     <button type="submit" class="btn btn-primary w-100" [disabled]="patientForm.invalid">
-      Add Patient
+      ✅ Add Patient
     </button>
   </form>
 </div>

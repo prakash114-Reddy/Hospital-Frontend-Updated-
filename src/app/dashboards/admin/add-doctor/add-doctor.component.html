@@ -1,8 +1,18 @@
 <div class="container mt-4" style="max-width: 600px;">
-  <h3 class="text-success text-center">➕ Add Doctor</h3>
+  <!-- Header Section -->
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h3 class="text-success">➕ Add Doctor</h3>
+    <div class="d-flex gap-2">
+      <!-- Back Button -->
+      <button class="btn btn-outline-secondary btn-sm" (click)="goBack()" title="Back">⬅️</button>
 
+      <!-- Home Button -->
+      <button class="btn btn-outline-primary btn-sm" (click)="goHome()" title="Go to Home">🏠 Home</button>
+    </div>
+  </div>
+
+  <!-- Form Section -->
   <form #doctorForm="ngForm" (ngSubmit)="addDoctor()" novalidate>
-
     <div class="mb-3">
       <label>Doctor Name</label>
       <input type="text" class="form-control" [(ngModel)]="doctor.doctorName" name="doctorName" required>
@@ -25,7 +35,6 @@
       </div>
     </div>
 
-    <!-- ✅ Time Picker -->
     <div class="mb-3">
       <label>Available Time</label>
       <input type="time" class="form-control" [(ngModel)]="doctor.timings" name="timings" required>
@@ -42,7 +51,7 @@
     </div>
 
     <button type="submit" class="btn btn-success w-100" [disabled]="doctorForm.invalid">
-      Add Doctor
+      ✅ Add Doctor
     </button>
   </form>
 </div>

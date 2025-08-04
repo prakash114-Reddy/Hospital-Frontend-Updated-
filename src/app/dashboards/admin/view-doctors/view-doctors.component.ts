@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { CommonModule } from '@angular/common';
-import { RouterModule } from '@angular/router';
+import { CommonModule, Location } from '@angular/common';
+import { RouterModule, Router } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 
 @Component({
@@ -22,7 +22,7 @@ export class ViewDoctorsComponent implements OnInit {
   loading = true;
   errorMessage = '';
 
-  constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient, private location: Location, private router: Router) {} // ✅ Added Router
 
   ngOnInit(): void {
     this.fetchDoctors();
@@ -85,5 +85,15 @@ export class ViewDoctorsComponent implements OnInit {
         }
       });
     }
+  }
+
+  // 🔙 Back button
+  goBack(): void {
+    this.location.back();
+  }
+
+  // 🏠 Home button
+  goHome(): void {
+    this.router.navigate(['/dashboard/patient']); // 🔁 Change if your actual home route differs
   }
 }

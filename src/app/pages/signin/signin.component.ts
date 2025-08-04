@@ -1,4 +1,3 @@
-// src/app/pages/signin/signin.component.ts
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -25,15 +24,10 @@ export class SigninComponent implements OnInit {
 
   ngOnInit(): void {
     console.log('SigninComponent: ngOnInit called.');
-    if (this.authStateService.getLoginStatus()) { // ✅ Use the new synchronous method
-      console.log('SigninComponent: AuthStateService indicates user is already logged in. This component should not be reached directly if guard works.');
-      // Optional: if you want to force redirect here too, but AuthGuard is primary
-      // const role = this.authStateService.getUserRole();
-      // if (role) {
-      //   this.router.navigate([`/${role.toLowerCase()}`]);
-      // }
+    if (this.authStateService.getLoginStatus()) {
+      console.log('SigninComponent: AuthStateService indicates user is already logged in.');
     } else {
-      console.log('SigninComponent: AuthStateService says user is NOT logged in. Displaying email form.');
+      console.log('SigninComponent: AuthStateService says user is NOT logged in.');
     }
   }
 
@@ -55,5 +49,10 @@ export class SigninComponent implements OnInit {
         this.message = `Failed to send OTP: ${error.error || error.message}`;
       }
     });
+  }
+
+  // ✅ This method is triggered when the back button is clicked
+  goBack(): void {
+    this.router.navigate(['/home']);
   }
 }

@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
+import { Router } from '@angular/router'; // ✅ added for navigation
 import { HeaderComponent } from '../../../header/header.component';
 
 @Component({
@@ -19,10 +20,9 @@ export class RolePermissionManagementComponent implements OnInit {
   selectedPermissions: number[] = [];
   loggedInUserRole: string = '';
 
-  // DIRECT URL so it actually hits Spring without a proxy
   private baseUrl = 'http://localhost:8080/api/superadmin';
 
-  constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient, private router: Router) {} // ✅ added router
 
   ngOnInit(): void {
     this.loadAllPermissions();
@@ -30,10 +30,8 @@ export class RolePermissionManagementComponent implements OnInit {
   }
 
   loadAllPermissions(): void {
-    console.log('Calling:', `${this.baseUrl}/permissions`);
     this.http.get<any>(`${this.baseUrl}/permissions`).subscribe({
       next: (res) => {
-        console.log('ALL perms res:', res);
         this.permissions = res?.data || [];
       },
       error: (err) => {
@@ -44,10 +42,8 @@ export class RolePermissionManagementComponent implements OnInit {
   }
 
   loadRolePermissions(): void {
-    console.log('Calling:', `${this.baseUrl}/roles/${this.selectedRole}/permissions`);
     this.http.get<any>(`${this.baseUrl}/roles/${this.selectedRole}/permissions`).subscribe({
       next: (res) => {
-        console.log('ROLE perms res:', res);
         this.selectedPermissions = (res?.data || []).map((p: any) => p.id);
       },
       error: (err) => {
@@ -76,7 +72,6 @@ export class RolePermissionManagementComponent implements OnInit {
   }
 
   savePermissions(): void {
-    console.log('PUT:', `${this.baseUrl}/roles/${this.selectedRole}/permissions`, this.selectedPermissions);
     this.http.put(`${this.baseUrl}/roles/${this.selectedRole}/permissions`, this.selectedPermissions).subscribe({
       next: () => {
         alert(`Permissions updated for ${this.selectedRole}`);
@@ -86,5 +81,10 @@ export class RolePermissionManagementComponent implements OnInit {
         alert('Failed to update permissions');
       }
     });
+  }
+
+  // ✅ Navigate back to SuperAdmin Dashboard
+  goBack(): void {
+    this.router.navigate(['/superadmin']);
   }
 }

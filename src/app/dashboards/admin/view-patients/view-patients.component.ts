@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { CommonModule } from '@angular/common';
+import { CommonModule, Location } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 
@@ -21,8 +21,9 @@ export class ViewPatientsComponent implements OnInit {
   totalPages = 1;
   loading = true;
   errorMessage = '';
+  router: any;
 
-  constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient, private location: Location) {}
 
   ngOnInit(): void {
     this.fetchPatients();
@@ -82,5 +83,13 @@ export class ViewPatientsComponent implements OnInit {
         error: () => alert('❌ Failed to delete patient')
       });
     }
+  }
+
+  goBack(): void {
+    this.location.back();
+  }
+   // 🏠 Home button
+  goHome(): void {
+    this.router.navigate(['/dashboard/patient']); // 🔁 Change if your actual home route differs
   }
 }

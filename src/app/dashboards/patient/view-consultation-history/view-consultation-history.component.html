@@ -1,0 +1,55 @@
+<div class="container mt-4">
+  <h3 class="text-center text-success">🩺 My Consultation History</h3>
+
+  <!-- 🔍 Search -->
+  <div class="mb-3">
+    <input type="text"
+           [(ngModel)]="searchText"
+           (input)="filterAppointments()"
+           placeholder="🔍 Search by doctor, reason, or date..."
+           class="form-control shadow-sm" />
+  </div>
+
+  <div *ngIf="loading" class="text-center mt-3">
+    <div class="spinner-border text-success" role="status"></div>
+    <p>Loading appointments...</p>
+  </div>
+
+  <div *ngIf="errorMessage" class="alert alert-danger">
+    {{ errorMessage }}
+  </div>
+
+  <table *ngIf="paginatedAppointments.length > 0" class="table table-hover table-bordered mt-4">
+    <thead class="table-success">
+      <tr>
+        <th>ID</th>
+        <th>Doctor</th>
+        <th>Date</th>
+        <th>Time</th>
+        <th>Reason</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let appt of paginatedAppointments">
+        <td>{{ appt.appointmentId }}</td>
+        <td>{{ appt.doctorName }}</td>
+        <td>{{ appt.appointmentDate }}</td>
+        <td>{{ appt.appointmentTime }}</td>
+        <td>{{ appt.reason }}</td>
+        <td>
+          <span [class.text-success]="appt.checkedIn">✔️ Checked In</span>
+          <span [class.text-muted]="!appt.checkedIn && !appt.cancelled">Pending</span>
+          <span [class.text-danger]="appt.cancelled">❌ Cancelled</span>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- 📄 Pagination -->
+  <div class="d-flex justify-content-between mt-3" *ngIf="filteredAppointments.length > pageSize">
+    <button class="btn btn-outline-success" (click)="previousPage()" [disabled]="currentPage === 1">⬅️ Previous</button>
+    <span class="align-self-center">Page {{ currentPage }} of {{ totalPages }}</span>
+    <button class="btn btn-outline-success" (click)="nextPage()" [disabled]="currentPage === totalPages">Next ➡️</button>
+  </div>
+</div>

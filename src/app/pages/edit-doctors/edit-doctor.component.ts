@@ -3,6 +3,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { HttpClient } from '@angular/common/http';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
+import { Location } from '@angular/common';
 
 @Component({
   selector: 'app-edit-doctor',
@@ -15,7 +16,12 @@ export class EditDoctorComponent implements OnInit {
   doctorId: number = 0;
   doctor: any = {};
 
-  constructor(private route: ActivatedRoute, private http: HttpClient, private router: Router) {}
+  constructor(
+    private route: ActivatedRoute,
+    private http: HttpClient,
+    private router: Router,
+    private location: Location
+  ) {}
 
   ngOnInit(): void {
     this.doctorId = Number(this.route.snapshot.paramMap.get('doctorId'));
@@ -33,5 +39,15 @@ export class EditDoctorComponent implements OnInit {
       },
       error: () => alert('❌ Update failed')
     });
+  }
+
+  // ⬅️ Back Button
+  goBack(): void {
+    this.location.back();
+  }
+
+  // 🏠 Home Button
+  goHome(): void {
+    this.router.navigate(['/admin/dashboard']);
   }
 }

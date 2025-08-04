@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { CommonModule } from '@angular/common';
+import { CommonModule, Location } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 
@@ -12,31 +12,45 @@ import { Router } from '@angular/router';
   styleUrls: ['./add-doctor.component.css']
 })
 export class AddDoctorComponent {
-doctor = {
-  doctorName: '',
-  specialization: '',
-  experience: 0,
-  timings: '',
-  user: {
-    username: '',
-    password: '',
-    role: 'DOCTOR',
-    email: ''  // ✅ Add this field
-  }
-};
+  doctor = {
+    doctorName: '',
+    specialization: '',
+    experience: 0,
+    timings: '',
+    user: {
+      username: '',
+      password: '',
+      role: 'DOCTOR',
+      email: ''
+    }
+  };
 
-  constructor(private http: HttpClient, private router: Router) {}
+  constructor(
+    private http: HttpClient,
+    private router: Router,
+    private location: Location
+  ) {}
 
   addDoctor() {
     this.http.post('http://localhost:8080/api/doctors', this.doctor).subscribe({
-      next: res => {
+      next: () => {
         alert('✅ Doctor added successfully!');
-        this.router.navigate(['/admin']);
+        this.router.navigate(['/admin']); // redirect to admin home
       },
       error: err => {
         console.error(err);
         alert('❌ Failed to add doctor');
       }
     });
+  }
+
+  // 🔙 Back button logic
+  goBack() {
+    this.location.back();
+  }
+
+  // 🏠 Home button logic
+  goHome() {
+    this.router.navigate(['/home']); // ✅ Change to '/dashboard/admin' if needed
   }
 }

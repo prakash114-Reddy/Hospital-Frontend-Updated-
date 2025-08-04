@@ -1,9 +1,10 @@
 import { Component, OnInit } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { FormsModule } from '@angular/forms';
-import { CommonModule } from '@angular/common';
+import { CommonModule, Location } from '@angular/common'; // ✅ Correct import
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatSelectModule } from '@angular/material/select';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-prescribe-medicine',
@@ -26,29 +27,23 @@ export class PrescribeMedicineComponent implements OnInit {
   patients: any[] = [];
   medicines: any[] = [];
 
-  constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient, private router: Router, private location: Location) {} // ✅ Fixed
 
   ngOnInit() {
-    // Load patients (assuming API returns { data: [...] })
     this.http.get<any>('http://localhost:8080/api/patients').subscribe({
-      next: res => {
-        this.patients = res.data || [];
-      },
+      next: res => this.patients = res.data || [],
       error: err => console.error('❌ Failed to load patients', err)
     });
 
-    // Load medicines (API returns direct array)
     this.http.get<any>('http://localhost:8080/api/medicines').subscribe({
-      next: res => {
-        this.medicines = res || [];
-      },
+      next: res => this.medicines = res || [],
       error: err => console.error('❌ Failed to load medicines', err)
     });
   }
 
   onSubmit() {
     const token = localStorage.getItem('token');
-    const appointmentId = 1; // Update as needed
+    const appointmentId = 1;
 
     const body = {
       medicineNames: this.prescription.medicines,
@@ -68,5 +63,13 @@ export class PrescribeMedicineComponent implements OnInit {
         alert('❌ Failed to submit prescription');
       }
     });
+  }
+
+  goBack() {
+    this.location.back(); // ✅ Now works!
+  }
+
+  goHome() {
+    this.router.navigate(['/admin']);
   }
 }

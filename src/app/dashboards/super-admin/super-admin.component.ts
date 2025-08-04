@@ -49,4 +49,19 @@ export class SuperadminComponent implements OnInit {
     console.log('SuperadminComponent: Navigating to manage-roles.');
     this.router.navigate(['/superadmin/manage-roles']);
   }
+
+  // Navigate to Add Admin
+  goToAddAdmin(): void {
+    this.router.navigate(['/add-admin']);
+  }
+
+  // Navigate to Admin's View Doctors
+  goToViewDoctors(): void {
+    this.router.navigate(['/admin/view-doctors']);
+  }
+
+  // Navigate to Admin's View Patients
+  goToViewPatients(): void {
+    this.router.navigate(['/admin/view-patients']);
+  }
 }

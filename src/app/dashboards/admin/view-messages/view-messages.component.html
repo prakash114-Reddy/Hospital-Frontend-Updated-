@@ -1,4 +1,13 @@
 <div class="container mt-4">
+  <!-- 🔙 Back & 🏠 Home Buttons -->
+  <div class="mb-3 d-flex justify-content-between">
+    <button class="btn btn-outline-secondary btn-sm" (click)="goBack()" title="Back">
+        ⬅️
+      </button>
+       <button class="btn btn-outline-primary" (click)="goHome()" title="Go to Home Page">🏠 Home</button>
+    </div>
+  </div>
+
   <h3 class="text-primary">📩 All Contact Messages</h3>
 
   <!-- 🔍 Search -->
@@ -31,10 +40,18 @@
     </tbody>
   </table>
 
+  <div *ngIf="paginatedMessages.length === 0" class="alert alert-info mt-3">
+    No messages found.
+  </div>
+
   <!-- 📄 Pagination -->
   <div class="d-flex justify-content-between mt-3" *ngIf="filteredMessages.length > pageSize">
-    <button class="btn btn-outline-primary" (click)="previousPage()" [disabled]="currentPage === 1">⬅️ Previous</button>
+    <button class="btn btn-outline-primary" (click)="previousPage()" [disabled]="currentPage === 1">
+      ⬅️ Previous
+    </button>
     <span class="align-self-center">Page {{ currentPage }} of {{ totalPages }}</span>
-    <button class="btn btn-outline-primary" (click)="nextPage()" [disabled]="currentPage === totalPages">Next ➡️</button>
+    <button class="btn btn-outline-primary" (click)="nextPage()" [disabled]="currentPage === totalPages">
+      Next ➡️
+    </button>
   </div>
-</div>
+

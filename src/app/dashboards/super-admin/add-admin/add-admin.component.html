@@ -2,6 +2,9 @@
 <div class="container mt-5">
   <h3 class="mb-4">➕ Add New Admin</h3>
 
+  <!-- Back Button -->
+  <button class="btn btn-outline-secondary mb-3" (click)="goBack()">🔙 Back</button>
+
   <!-- Message Display Area -->
   <div *ngIf="message" class="alert mb-3"
        [ngClass]="{'alert-success': message.includes('successfully'), 'alert-danger': !message.includes('successfully')}">

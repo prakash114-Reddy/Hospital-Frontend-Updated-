@@ -1,4 +1,11 @@
 <div class="container mt-4" style="max-width: 600px;">
+  
+  <!-- 🔙 Back on left | 🏠 Home on right -->
+  <div class="d-flex justify-content-between mb-3">
+    <button class="btn btn-outline-secondary" (click)="goBack()" title="Go Back">⬅️</button>
+    <button class="btn btn-outline-primary" (click)="goHome()" title="Go to Home Page">🏠 Home</button>
+  </div>
+
   <h3 class="text-primary text-center mb-3">💊 Prescribe Medicine</h3>
 
   <form (ngSubmit)="onSubmit()">
@@ -29,7 +36,9 @@
     </mat-form-field>
 
     <!-- Submit Button -->
-    <button type="submit" class="btn btn-success w-100" [disabled]="!prescription.patientId || !prescription.diagnosis || prescription.medicines.length === 0">
+    <button type="submit"
+            class="btn btn-success w-100"
+            [disabled]="!prescription.patientId || !prescription.diagnosis || prescription.medicines.length === 0">
       Submit Prescription
     </button>
   </form>

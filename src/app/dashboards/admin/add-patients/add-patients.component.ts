@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { CommonModule } from '@angular/common';
+import { CommonModule, Location } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 
@@ -12,7 +12,7 @@ import { Router } from '@angular/router';
   styleUrls: ['./add-patients.component.css']
 })
 export class AddPatientComponent {
-  today: string = new Date().toISOString().split('T')[0]; // 🟢 For max date on date input
+  today: string = new Date().toISOString().split('T')[0];
 
   patient = {
     fullName: '',
@@ -24,12 +24,12 @@ export class AddPatientComponent {
     user: {
       username: '',
       password: '',
-      email: '', // 🟢 Added email field
+      email: '',
       role: 'PATIENT'
     }
   };
 
-  constructor(private http: HttpClient, private router: Router) {}
+  constructor(private http: HttpClient, private router: Router, private location: Location) {}
 
   addPatient() {
     if (!this.isValid()) {
@@ -40,7 +40,7 @@ export class AddPatientComponent {
     this.http.post('http://localhost:8080/api/patients', this.patient).subscribe({
       next: res => {
         alert('✅ Patient added successfully!');
-        this.router.navigate(['/admin']);
+        this.router.navigate(['/admin']); // Or your preferred route
       },
       error: err => {
         console.error(err);
@@ -49,7 +49,6 @@ export class AddPatientComponent {
     });
   }
 
-  // 🛡️ Basic frontend validation before sending request
   isValid(): boolean {
     const p = this.patient;
     return (
@@ -61,7 +60,17 @@ export class AddPatientComponent {
       typeof p.registeredDate === 'string' && p.registeredDate <= this.today &&
       typeof p.user.username === 'string' && p.user.username.trim().length > 0 &&
       typeof p.user.password === 'string' && p.user.password.trim().length > 0 &&
-      typeof p.user.email === 'string' && p.user.email.includes('@') // basic email check
+      typeof p.user.email === 'string' && p.user.email.includes('@')
     );
+  }
+
+  // 👇 Back button goes to previous page
+  goBack() {
+    this.location.back();
+  }
+
+  // 👇 Home button goes to admin dashboard
+  goHome() {
+    this.router.navigate(['/admin']);
   }
 }
