@@ -37,7 +37,7 @@ export class AddPatientComponent {
       return;
     }
 
-    this.http.post('http://localhost:8080/api/patients', this.patient).subscribe({
+    this.http.post('http://localhost:8081/api/patients', this.patient).subscribe({
       next: res => {
         alert('✅ Patient added successfully!');
         this.router.navigate(['/admin']); // Or your preferred route

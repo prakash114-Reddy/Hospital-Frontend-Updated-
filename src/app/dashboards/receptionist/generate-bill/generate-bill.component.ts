@@ -29,7 +29,7 @@ export class GenerateBillComponent {
       return;
     }
 
-    this.http.post<any>(`http://localhost:8080/api/bills/${appointmentId}`, {
+    this.http.post<any>(`http://localhost:8081/api/bills/${appointmentId}`, {
       testCharge,
       medicineCharge
     }).subscribe({

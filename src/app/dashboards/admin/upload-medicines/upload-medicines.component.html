@@ -11,6 +11,12 @@
     </button>
   </div>
 
+  <!-- Info about expected CSV format -->
+  <div class="alert alert-info">
+    <strong>ℹ️ Expected CSV Format:</strong><br />
+    <code>id,name,price(₹),is_discontinued,manufacturer_name,type,pack_size_label,short_composition1,short_composition2</code>
+  </div>
+
   <!-- File Upload UI -->
   <input type="file" (change)="onFileSelected($event)" accept=".csv" class="form-control mt-3">
   <button class="btn btn-success mt-2" (click)="uploadFile()">Upload</button>

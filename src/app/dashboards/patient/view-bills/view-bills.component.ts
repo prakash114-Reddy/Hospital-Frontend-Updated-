@@ -51,7 +51,7 @@ export class ViewBillsComponent implements OnInit {
 
     this.http
       .get<{ statuscode: number; message: string; data: BillDto[] }>(
-        'http://localhost:8080/api/bills/patient',
+        'http://localhost:8081/api/bills/patient',
         { headers }
       )
       .subscribe({
@@ -116,7 +116,7 @@ export class ViewBillsComponent implements OnInit {
 
     this.http
       .post<{ id: string; amount: number }>(
-        `http://localhost:8080/api/payment/create-order?amount=${bill.totalAmount}`,
+        `http://localhost:8081/api/payment/create-order?amount=${bill.totalAmount}`,
         {},
         headers
       )
@@ -131,7 +131,7 @@ export class ViewBillsComponent implements OnInit {
 
   openRazorpay(order: any, bill: BillDto): void {
     this.http
-      .get('http://localhost:8080/api/payment/key', { responseType: 'text' })
+      .get('http://localhost:8081/api/payment/key', { responseType: 'text' })
       .subscribe((key: string) => {
         const options = {
           key: key,
@@ -169,7 +169,7 @@ export class ViewBillsComponent implements OnInit {
       : undefined;
 
     this.http
-      .put(`http://localhost:8080/api/bills/${billId}/pay`, {}, headers)
+      .put(`http://localhost:8081/api/bills/${billId}/pay`, {}, headers)
       .subscribe({
         next: () => console.log(`Bill ${billId} marked as PAID`),
         error: (err) => console.error(`Error marking bill ${billId} as PAID:`, err),

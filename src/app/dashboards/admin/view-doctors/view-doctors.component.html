@@ -11,7 +11,7 @@
   <div class="mb-3">
     <input type="text"
            [(ngModel)]="searchText"
-           (input)="filterDoctors()"
+           (input)="onSearchInputChange()"
            placeholder="🔍 Search doctors..."
            class="form-control shadow-sm" />
   </div>
@@ -25,7 +25,8 @@
     {{ errorMessage }}
   </div>
 
-  <table *ngIf="paginatedDoctors.length > 0" class="table table-bordered table-striped mt-4">
+  <!-- Table will now display paginated results from the Elasticsearch search or initial load -->
+  <table *ngIf="paginatedDoctors.length > 0 && !loading" class="table table-bordered table-striped mt-4">
     <thead class="table-dark">
       <tr>
         <th>ID</th>
@@ -36,19 +37,26 @@
       </tr>
     </thead>
     <tbody>
+      <!-- The doctor properties now match the DoctorEs model from Elasticsearch -->
       <tr *ngFor="let doctor of paginatedDoctors">
-        <td>{{ doctor?.doctorId }}</td>
-        <td>{{ doctor?.doctorName }}</td>
+        <td>{{ doctor?.id }}</td>
+        <td>{{ doctor?.name }}</td>
         <td>{{ doctor?.experience }}</td>
         <td>{{ doctor?.specialization }}</td>
         <td>
-          <button *ngIf="doctor?.doctorId" class="btn btn-sm btn-warning me-2" [routerLink]="['/admin/edit-doctor', doctor.doctorId]">Edit</button>
-          <button *ngIf="doctor?.doctorId" class="btn btn-sm btn-danger" (click)="onDeleteDoctor(doctor.doctorId)">Delete</button>
+          <!-- The routerLink and click event now use the 'id' property -->
+          <button *ngIf="doctor?.id" class="btn btn-sm btn-warning me-2" [routerLink]="['/admin/edit-doctor', doctor.id]">Edit</button>
+          <button *ngIf="doctor?.id" class="btn btn-sm btn-danger" (click)="onDeleteDoctor(doctor.id)">Delete</button>
         </td>
       </tr>
     </tbody>
   </table>
 
+  <!-- Message to display when no search results are found -->
+  <div *ngIf="!loading && filteredDoctors.length === 0" class="alert alert-info mt-4 text-center">
+    <p>No doctors found for your search term.</p>
+  </div>
+  
   <!-- 📄 Pagination -->
   <div class="d-flex justify-content-between mt-3" *ngIf="filteredDoctors.length > pageSize">
     <button class="btn btn-outline-primary" (click)="previousPage()" [disabled]="currentPage === 1">⬅️ Previous</button>

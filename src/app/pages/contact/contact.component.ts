@@ -20,7 +20,7 @@ export class ContactComponent {
   constructor(private http: HttpClient) {}
 
   onSubmit(): void {
-    this.http.post('http://localhost:8080/api/contact', this.contact).subscribe({
+    this.http.post('http://localhost:8081/api/contact', this.contact).subscribe({
       next: () => {
         alert(`📬 Thank you, ${this.contact.name}! We received your message.`);
         this.contact = { name: '', email: '', message: '' };

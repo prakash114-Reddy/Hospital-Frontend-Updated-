@@ -26,7 +26,7 @@ export class ViewMessagesComponent implements OnInit {
   }
 
   loadMessages(): void {
-    this.http.get<any[]>('http://localhost:8080/api/contact').subscribe({
+    this.http.get<any[]>('http://localhost:8081/api/contact').subscribe({
       next: (data) => {
         this.messages = data.reverse(); // Show latest first
         this.filteredMessages = [...this.messages];

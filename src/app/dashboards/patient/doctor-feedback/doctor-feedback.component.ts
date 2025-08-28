@@ -32,7 +32,7 @@ export class DoctorFeedbackComponent implements OnInit {
   }
 
   loadDoctors(): void {
-    this.http.get<any>('http://localhost:8080/api/doctors').subscribe({
+    this.http.get<any>('http://localhost:8081/api/doctors').subscribe({
       next: (res) => {
         this.doctors = res.data;
       },
@@ -51,7 +51,7 @@ export class DoctorFeedbackComponent implements OnInit {
       comments: this.comment
     };
 
-    this.http.post('http://localhost:8080/api/feedback/submit', feedback).subscribe({
+    this.http.post('http://localhost:8081/api/feedback/submit', feedback).subscribe({
       next: () => {
         alert('✅ Feedback submitted successfully!');
         this.selectedDoctorId = 0;

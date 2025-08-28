@@ -117,13 +117,19 @@ export const routes: Routes = [
       .then(m => m.DoctorComponent),
     canActivate: [AuthGuard]
   },
- {
-  path: 'doctor/view-appointments',
-  loadComponent: () => import('./dashboards/receptionist/view-appointments.component')
-    .then(m => m.ViewAppointmentsComponent),
-  canActivate: [AuthGuard]
-},
-
+  {
+    path: 'doctor/view-appointments',
+    loadComponent: () => import('./dashboards/receptionist/view-appointments.component')
+      .then(m => m.ViewAppointmentsComponent),
+    canActivate: [AuthGuard]
+  },
+  // ⭐ NEW ROUTE for Doctor Availability
+  {
+    path: 'doctor/set-availability',
+    loadComponent: () => import('./dashboards/doctor/doctor-availability/doctor-availability.component')
+      .then(m => m.DoctorAvailabilityComponent),
+    canActivate: [AuthGuard]
+  },
   {
     path: 'doctor/prescribe',
     loadComponent: () => import('./dashboards/doctor/prescribe-medicine/prescribe-medicine.component')
@@ -183,23 +189,20 @@ export const routes: Routes = [
     canActivate: [AuthGuard]
   },
   {
-  path: 'patient/consultation-history',
-  loadComponent: () =>
-    import('./dashboards/patient/view-consultation-history/view-consultation-history.component').then(
-      m => m.ViewConsultationHistoryComponent
-    )
-    
-},
-{
-  path: 'patient/doctor-feedback',
-  loadComponent: () =>
-    import('./dashboards/patient/doctor-feedback/doctor-feedback.component').then(
-      m => m.DoctorFeedbackComponent
-    ),
-  canActivate: [AuthGuard]
-}
-
-,
+    path: 'patient/consultation-history',
+    loadComponent: () =>
+      import('./dashboards/patient/view-consultation-history/view-consultation-history.component').then(
+        m => m.ViewConsultationHistoryComponent
+      )
+  },
+  {
+    path: 'patient/doctor-feedback',
+    loadComponent: () =>
+      import('./dashboards/patient/doctor-feedback/doctor-feedback.component').then(
+        m => m.DoctorFeedbackComponent
+      ),
+    canActivate: [AuthGuard]
+  },
 
   // ---------------------- CONTACT ----------------------
   {

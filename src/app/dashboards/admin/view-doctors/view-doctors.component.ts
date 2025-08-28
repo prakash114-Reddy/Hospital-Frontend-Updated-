@@ -1,8 +1,13 @@
-import { Component, OnInit } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { Component, OnInit, OnDestroy } from '@angular/core';
 import { CommonModule, Location } from '@angular/common';
 import { RouterModule, Router } from '@angular/router';
 import { FormsModule } from '@angular/forms';
+import Swal from 'sweetalert2';
+import { Doctor } from '../../../models/doctor.model';
+import { ElasticsearchService } from '../../../services/elasticsearch.service';
+import { DoctorService } from '../../../services/doctor.service'; // Keep this for the delete function
+import { debounceTime, distinctUntilChanged } from 'rxjs/operators';
+import { Subject, Subscription } from 'rxjs';
 
 @Component({
   selector: 'app-view-doctors',
@@ -11,10 +16,12 @@ import { FormsModule } from '@angular/forms';
   templateUrl: './view-doctors.component.html',
   styleUrls: ['./view-doctors.component.css']
 })
-export class ViewDoctorsComponent implements OnInit {
-  doctors: any[] = [];
-  filteredDoctors: any[] = [];
-  paginatedDoctors: any[] = [];
+export class ViewDoctorsComponent implements OnInit, OnDestroy {
+  // We'll use these to hold the data
+  doctors: Doctor[] = [];
+  filteredDoctors: Doctor[] = []; // This will hold the search results
+  paginatedDoctors: Doctor[] = [];
+  
   searchText: string = '';
   currentPage: number = 1;
   pageSize: number = 5;
@@ -22,78 +29,114 @@ export class ViewDoctorsComponent implements OnInit {
   loading = true;
   errorMessage = '';
 
-  constructor(private http: HttpClient, private location: Location, private router: Router) {} // ✅ Added Router
+  private searchInput$ = new Subject<string>();
+  private searchSubscription!: Subscription;
+
+  constructor(
+    private location: Location,
+    private router: Router,
+    private elasticsearchService: ElasticsearchService,
+    private doctorService: DoctorService // Inject the original service for delete
+  ) {}
 
   ngOnInit(): void {
-    this.fetchDoctors();
-  }
+    // Initial fetch of all doctors
+    this.searchDoctors('');
 
-  fetchDoctors(): void {
-    this.http.get<any>('http://localhost:8080/api/doctors').subscribe({
-      next: res => {
-        this.doctors = res.data;
-        this.filteredDoctors = this.doctors;
-        this.loading = false;
-        this.updatePagination();
-      },
-      error: () => {
-        this.errorMessage = '❌ Failed to load doctors.';
-        this.loading = false;
-      }
+    // Set up a debounced search stream
+    this.searchSubscription = this.searchInput$.pipe(
+      debounceTime(400),
+      distinctUntilChanged()
+    ).subscribe(query => {
+      this.searchDoctors(query);
     });
   }
 
-  filterDoctors() {
-    const text = this.searchText.toLowerCase();
-    this.filteredDoctors = this.doctors.filter(doc =>
-      `${doc.doctorId} ${doc.doctorName} ${doc.experience} ${doc.specialization}`.toLowerCase().includes(text)
-    );
-    this.currentPage = 1;
-    this.updatePagination();
+  ngOnDestroy(): void {
+    if (this.searchSubscription) {
+      this.searchSubscription.unsubscribe();
+    }
   }
 
+  onSearchInputChange(): void {
+    this.searchInput$.next(this.searchText);
+  }
+
+  searchDoctors(query: string): void {
+    this.loading = true;
+    this.errorMessage = '';
+
+    this.elasticsearchService.searchDoctors(query).subscribe({
+      next: (res: any) => {
+        // Since your backend returns a ResponseStructure, we need to access the 'data' property.
+        // We'll use 'any' to avoid the implicit type error.
+        this.filteredDoctors = res.data;
+        this.loading = false;
+        this.updatePagination();
+      },
+      error: (err: any) => {
+        console.error('❌ Failed to load doctors:', err);
+        this.errorMessage = '❌ Failed to load doctors. Please check your backend connection.';
+        this.loading = false;
+        this.filteredDoctors = [];
+        this.updatePagination();
+      }
+    });
+  }
+  
   updatePagination() {
+    this.currentPage = 1; // Reset to the first page on every search
     const start = (this.currentPage - 1) * this.pageSize;
     this.paginatedDoctors = this.filteredDoctors.slice(start, start + this.pageSize);
     this.totalPages = Math.ceil(this.filteredDoctors.length / this.pageSize);
   }
-
+  
   nextPage() {
     if (this.currentPage < this.totalPages) {
       this.currentPage++;
-      this.updatePagination();
+      const start = (this.currentPage - 1) * this.pageSize;
+      this.paginatedDoctors = this.filteredDoctors.slice(start, start + this.pageSize);
     }
   }
 
   previousPage() {
     if (this.currentPage > 1) {
       this.currentPage--;
-      this.updatePagination();
+      const start = (this.currentPage - 1) * this.pageSize;
+      this.paginatedDoctors = this.filteredDoctors.slice(start, start + this.pageSize);
     }
   }
-
+  
   onDeleteDoctor(doctorId: number): void {
-    if (confirm('Are you sure you want to delete this doctor?')) {
-      this.http.delete(`http://localhost:8080/api/doctors/${doctorId}`).subscribe({
-        next: () => {
-          alert('✅ Doctor deleted successfully');
-          this.fetchDoctors();
-        },
-        error: (err) => {
-          console.error('❌ Delete error:', err);
-          alert('❌ Failed to delete doctor. They may have linked patients or appointments.');
-        }
-      });
-    }
+    Swal.fire({
+      title: 'Are you sure?',
+      text: 'Do you want to delete this doctor?',
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonText: 'Yes, delete it!',
+      cancelButtonText: 'No, keep it'
+    }).then((result) => {
+      if (result.value) {
+        this.doctorService.deleteDoctor(doctorId).subscribe({
+            next: () => {
+                Swal.fire('Deleted!', '✅ Doctor deleted successfully.', 'success');
+                // Re-fetch data after a successful delete
+                this.searchDoctors(this.searchText);
+            },
+            error: (err) => {
+                console.error('❌ Delete error:', err);
+                Swal.fire('Error!', '❌ Failed to delete doctor.', 'error');
+            }
+        });
+      }
+    });
   }
 
-  // 🔙 Back button
   goBack(): void {
     this.location.back();
   }
 
-  // 🏠 Home button
   goHome(): void {
-    this.router.navigate(['/dashboard/patient']); // 🔁 Change if your actual home route differs
+    this.router.navigate(['/admin']);
   }
 }

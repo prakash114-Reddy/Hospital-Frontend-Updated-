@@ -32,7 +32,7 @@ export class AddDoctorComponent {
   ) {}
 
   addDoctor() {
-    this.http.post('http://localhost:8080/api/doctors', this.doctor).subscribe({
+    this.http.post('http://localhost:8081/api/doctors', this.doctor).subscribe({
       next: () => {
         alert('✅ Doctor added successfully!');
         this.router.navigate(['/admin']); // redirect to admin home

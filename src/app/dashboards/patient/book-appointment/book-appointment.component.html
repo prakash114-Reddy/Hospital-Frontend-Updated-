@@ -17,6 +17,7 @@
               [(ngModel)]="appointment.doctorId"
               name="doctorId"
               required
+              (change)="onDoctorOrDateChange()"
               #doc="ngModel">
         <option value="" disabled selected>Select Doctor</option>
         <option *ngFor="let doc of doctorList" [value]="doc.doctorId">
@@ -37,29 +38,33 @@
              name="appointmentDate"
              required
              [min]="today"
-             (change)="onDateChange()"
+             (change)="onDoctorOrDateChange()"
              #date="ngModel">
       <div class="text-danger mt-1" *ngIf="date.invalid && date.touched">
         Appointment date is required and must not be in the past.
       </div>
     </div>
 
-    <!-- Time -->
+    <!-- ⭐ NEW: Time Slots Dropdown -->
     <div class="mb-3">
-      <label>Time</label>
-      <input type="time"
-             class="form-control"
-             [(ngModel)]="appointment.appointmentTime"
-             name="appointmentTime"
-             required
-             [min]="minTime"
-             [max]="maxTime"
-             (input)="onTimeChange()"
-             (blur)="onTimeChange()"
-             #time="ngModel">
-      <div class="text-danger mt-1" *ngIf="(timeTouched || time.touched) && timeInvalid">
-        Appointment time must be between {{ minTime }} and {{ maxTime }}.
+      <label>Available Time Slots</label>
+      <select class="form-control"
+              [(ngModel)]="appointment.appointmentTime"
+              name="appointmentTime"
+              required
+              [disabled]="availableTimeSlots.length === 0"
+              #time="ngModel">
+        <option value="" disabled selected>Select a Time</option>
+        <option *ngFor="let slot of availableTimeSlots" [value]="slot">
+          {{ slot }}
+        </option>
+      </select>
+      <div class="text-danger mt-1" *ngIf="time.invalid && time.touched">
+        Please select an available time.
       </div>
+      <small class="text-muted" *ngIf="availableTimeSlots.length === 0">
+        No availability found for this doctor on the selected date.
+      </small>
     </div>
 
     <!-- Reason -->
@@ -78,7 +83,7 @@
 
     <button class="btn btn-primary w-100"
             type="submit"
-            [disabled]="form.invalid || timeInvalid">
+            [disabled]="form.invalid">
       Book Now
     </button>
   </form>

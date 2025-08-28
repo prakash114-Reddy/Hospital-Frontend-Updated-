@@ -34,14 +34,14 @@ export class ScheduleAppointmentComponent implements OnInit {
   }
 
   loadDoctors() {
-    this.http.get<any>('http://localhost:8080/api/doctors').subscribe({
+    this.http.get<any>('http://localhost:8081/api/doctors').subscribe({
       next: res => this.doctors = res.data,
       error: err => console.error('❌ Failed to load doctors', err)
     });
   }
 
   loadPatients() {
-    this.http.get<any>('http://localhost:8080/api/patients').subscribe({
+    this.http.get<any>('http://localhost:8081/api/patients').subscribe({
       next: res => this.patients = res.data,
       error: err => console.error('❌ Failed to load patients', err)
     });
@@ -68,7 +68,7 @@ export class ScheduleAppointmentComponent implements OnInit {
       reason: this.appointment.reason
     };
 
-    this.http.post('http://localhost:8080/api/appointments/book', body).subscribe({
+    this.http.post('http://localhost:8081/api/appointments/book', body).subscribe({
       next: () => alert('✅ Appointment Scheduled!'),
       error: (err) => {
         console.error(err);

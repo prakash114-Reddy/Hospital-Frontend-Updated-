@@ -1,6 +1,12 @@
 <nav class="navbar navbar-expand-lg navbar-dark bg-dark px-4">
   <div class="container-fluid justify-content-between">
     <span class="navbar-brand fw-bold text-white">🏥 {{ role }}</span>
-    <button class="btn btn-outline-light btn-sm" (click)="logout()">🚪 Logout</button>
+
+    <div class="d-flex gap-2">
+      <button *ngIf="currentUrl !== '/dashboard'" class="btn btn-outline-light btn-sm" (click)="goToDashboard()">🏠 Dashboard</button>
+      <button class="btn btn-outline-light btn-sm" (click)="goBack()">🔙 Back</button>
+      <!-- <button class="btn btn-outline-light btn-sm" (click)="goHome()">🏡 Home</button> -->
+      <button class="btn btn-outline-light btn-sm" (click)="logout()">🚪 Logout</button>
+    </div>
   </div>
 </nav>

@@ -30,12 +30,12 @@ export class PrescribeMedicineComponent implements OnInit {
   constructor(private http: HttpClient, private router: Router, private location: Location) {} // ✅ Fixed
 
   ngOnInit() {
-    this.http.get<any>('http://localhost:8080/api/patients').subscribe({
+    this.http.get<any>('http://localhost:8081/api/patients').subscribe({
       next: res => this.patients = res.data || [],
       error: err => console.error('❌ Failed to load patients', err)
     });
 
-    this.http.get<any>('http://localhost:8080/api/medicines').subscribe({
+    this.http.get<any>('http://localhost:8081/api/medicines').subscribe({
       next: res => this.medicines = res || [],
       error: err => console.error('❌ Failed to load medicines', err)
     });
@@ -51,7 +51,7 @@ export class PrescribeMedicineComponent implements OnInit {
       duration: '5 days'
     };
 
-    this.http.post(`http://localhost:8080/api/prescriptions/appointment/${appointmentId}`, body, {
+    this.http.post(`http://localhost:8081/api/prescriptions/appointment/${appointmentId}`, body, {
       headers: {
         Authorization: `Bearer ${token}`,
         'Content-Type': 'application/json'

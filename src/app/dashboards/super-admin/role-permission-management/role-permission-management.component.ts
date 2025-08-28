@@ -20,7 +20,7 @@ export class RolePermissionManagementComponent implements OnInit {
   selectedPermissions: number[] = [];
   loggedInUserRole: string = '';
 
-  private baseUrl = 'http://localhost:8080/api/superadmin';
+  private baseUrl = 'http://localhost:8081/api/superadmin';
 
   constructor(private http: HttpClient, private router: Router) {} // ✅ added router
 

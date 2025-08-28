@@ -3,7 +3,7 @@ import { CommonModule, Location } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { FormsModule } from '@angular/forms';
-import { Router } from '@angular/router'; // ✅ Add Router
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-upload-medicines',
@@ -18,7 +18,7 @@ export class UploadMedicinesComponent {
     private http: HttpClient,
     private snackBar: MatSnackBar,
     private location: Location,
-    private router: Router // ✅ Inject Router
+    private router: Router
   ) {}
 
   onFileSelected(event: any) {
@@ -27,14 +27,14 @@ export class UploadMedicinesComponent {
 
   uploadFile() {
     if (!this.selectedFile) {
-      this.showMessage('⚠️ Please select a file to upload.');
+      this.showMessage('⚠️ Please select a CSV file in the required format.');
       return;
     }
 
     const formData = new FormData();
     formData.append('file', this.selectedFile);
 
-    this.http.post('http://localhost:8080/api/medicines/upload', formData, { responseType: 'text' })
+    this.http.post('http://localhost:8081/api/medicines/upload', formData, { responseType: 'text' })
       .subscribe({
         next: (res) => this.showMessage('✅ ' + res),
         error: (err) => this.showMessage('❌ ' + (err.error || 'Upload failed.'))
@@ -48,13 +48,11 @@ export class UploadMedicinesComponent {
     });
   }
 
-  // 🔙 Back
   goBack(): void {
     this.location.back();
   }
 
-  // 🏠 Home
   goHome(): void {
-    this.router.navigate(['/dashboard/patient']); // 🔁 Change to actual route if different
+    this.router.navigate(['/dashboard/patient']); // 🔁 Adjust if needed
   }
 }

@@ -44,7 +44,7 @@ export class AddAdminComponent {
       'Authorization': `Bearer ${token}`
     });
 
-    this.http.post('http://localhost:8080/api/users', this.adminUser, { headers }).subscribe({
+    this.http.post('http://localhost:8081/api/users', this.adminUser, { headers }).subscribe({
       next: res => {
         this.message = '✅ Admin added successfully!';
         this.adminUser = { username: '', password: '', email: '', role: 'ADMIN' };

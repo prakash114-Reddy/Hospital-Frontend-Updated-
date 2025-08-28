@@ -30,7 +30,7 @@ export class ViewPatientsComponent implements OnInit {
   }
 
   fetchPatients(): void {
-    this.http.get<any>('http://localhost:8080/api/patients').subscribe({
+    this.http.get<any>('http://localhost:8081/api/patients').subscribe({
       next: res => {
         this.patients = res.data;
         this.filteredPatients = [...this.patients];
@@ -75,7 +75,7 @@ export class ViewPatientsComponent implements OnInit {
 
   onDeletePatient(patientId: number): void {
     if (confirm('Are you sure you want to delete this patient?')) {
-      this.http.delete(`http://localhost:8080/api/patients/${patientId}`).subscribe({
+      this.http.delete(`http://localhost:8081/api/patients/${patientId}`).subscribe({
         next: () => {
           alert('✅ Patient deleted successfully');
           this.fetchPatients();

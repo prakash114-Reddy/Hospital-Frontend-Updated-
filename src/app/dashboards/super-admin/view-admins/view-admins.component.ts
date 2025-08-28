@@ -28,7 +28,7 @@ export class ViewAdminsComponent implements OnInit {
     Authorization: `Bearer ${token}`
   };
 
-  this.http.get<any>('http://localhost:8080/api/superadmin/admins', { headers })
+  this.http.get<any>('http://localhost:8081/api/superadmin/admins', { headers })
     .subscribe({
       next: (res) => {
         this.admins = res.data;
@@ -47,7 +47,7 @@ export class ViewAdminsComponent implements OnInit {
     }
 
     if (confirm('Are you sure you want to delete this admin?')) {
-      this.http.delete(`http://localhost:8080/api/admins/${adminId}`).subscribe({
+      this.http.delete(`http://localhost:8081/api/admins/${adminId}`).subscribe({
         next: () => {
           alert('✅ Admin deleted successfully');
           this.fetchAdmins();

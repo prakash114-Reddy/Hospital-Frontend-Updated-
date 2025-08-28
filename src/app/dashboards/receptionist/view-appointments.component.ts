@@ -34,7 +34,7 @@ export class ViewAppointmentsComponent implements OnInit {
 
   // Load appointments
   loadAppointments() {
-    this.http.get<any>('http://localhost:8080/api/appointments').subscribe({
+    this.http.get<any>('http://localhost:8081/api/appointments').subscribe({
       next: (response) => {
         this.appointments = response.data || response;
         this.filteredAppointments = [...this.appointments];
@@ -89,7 +89,7 @@ export class ViewAppointmentsComponent implements OnInit {
 
   cancelAppointment(id: number) {
     if (confirm('Are you sure you want to cancel this appointment?')) {
-      this.http.put(`http://localhost:8080/api/appointments/cancel/${id}`, {}).subscribe({
+      this.http.put(`http://localhost:8081/api/appointments/cancel/${id}`, {}).subscribe({
         next: () => {
           alert('🚫 Appointment cancelled');
           this.loadAppointments();

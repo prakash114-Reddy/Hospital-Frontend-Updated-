@@ -24,14 +24,14 @@ export class EditPatientComponent implements OnInit {
 
   ngOnInit(): void {
     this.patientId = Number(this.route.snapshot.paramMap.get('patientId'));
-    this.http.get<any>(`http://localhost:8080/api/patients/${this.patientId}`).subscribe({
+    this.http.get<any>(`http://localhost:8081/api/patients/${this.patientId}`).subscribe({
       next: res => this.patient = res.data,
       error: () => alert('❌ Failed to load patient')
     });
   }
 
   updatePatient(): void {
-    this.http.put(`http://localhost:8080/api/patients/${this.patientId}`, this.patient).subscribe({
+    this.http.put(`http://localhost:8081/api/patients/${this.patientId}`, this.patient).subscribe({
       next: () => {
         alert('✅ Patient updated successfully');
         this.router.navigate(['/admin/view-patients']);
